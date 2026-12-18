@@ -1,6 +1,6 @@
 # Google Scholar sync for leeyou72.github.io
 #
-# Once a day this reads the public Google Scholar profile page, writes the
+# Twice a month (1st and 15th) this reads the public Google Scholar profile page, writes the
 # totals (citations, h-index, i10-index) and per-paper "cited by" counts to
 # scholar.json, and stores that file on a separate branch named
 # "google-scholar-data". The homepage reads it from there, so the main branch
@@ -14,7 +14,7 @@ name: Google Scholar sync
 
 on:
   schedule:
-    - cron: "23 10 * * *"   # every day at 10:23 UTC (6:23 am in Philadelphia)
+    - cron: "23 10 1,15 * *"   # twice a month: the 1st and 15th at 10:23 UTC (5:23 am in Philadelphia)
   workflow_dispatch:         # adds a "Run workflow" button in the Actions tab
   push:                      # also run right after this file is edited
     branches: [main]
